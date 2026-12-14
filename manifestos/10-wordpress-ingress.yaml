@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wordpress-ingress
+  namespace: wp-alice-jardson-014-006
+  labels:
+    app: wp-alice-jardson
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: wordpress-alice-jardson.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wordpress
+                port:
+                  number: 80

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-app-wp-alice-jardson
+  namespace: wp-alice-jardson-014-006
+  labels:
+    app: wp-alice-jardson
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  volumeName: pv-web-wp-alice-jardson
+  resources:
+    requests:
+      storage: 500Mi
